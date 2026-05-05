@@ -146,4 +146,33 @@ export const useCardStyles = makeStyles({
     padding: '4px',
     maxWidth: '200px',
   },
+  copilotModified: {
+    overflow: 'visible',
+    '&::after': {
+      content: '""',
+      position: 'absolute',
+      top: '-4px',
+      left: '-4px',
+      right: '-4px',
+      bottom: '-4px',
+      borderRadius: '8px',
+      background: 'linear-gradient(90deg, transparent 0%, #7160e8 25%, #b4a0ff 50%, #7160e8 75%, transparent 100%)',
+      backgroundSize: '200% 100%',
+      animationName: {
+        from: { backgroundPosition: '-200% 0' },
+        to: { backgroundPosition: '200% 0' },
+      },
+      animationDuration: '2s',
+      animationTimingFunction: 'ease-in-out',
+      animationIterationCount: '3',
+      zIndex: -1,
+      pointerEvents: 'none',
+    },
+    '@media (prefers-reduced-motion)': {
+      '&::after': {
+        animationName: 'none',
+        background: '#7160e8',
+      },
+    },
+  },
 });

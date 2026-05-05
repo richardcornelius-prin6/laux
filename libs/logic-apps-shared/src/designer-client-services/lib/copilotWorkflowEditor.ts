@@ -47,7 +47,12 @@ export interface ICopilotWorkflowEditorService {
    * Sends a user prompt along with the current workflow to an LLM and returns
    * either a modified workflow or a text response (for questions).
    */
-  getWorkflowEdit(prompt: string, workflow: Workflow, signal?: AbortSignal): Promise<WorkflowEditResponse>;
+  getWorkflowEdit(
+    prompt: string,
+    workflow: Workflow,
+    signal?: AbortSignal,
+    onProgress?: (status: string) => void
+  ): Promise<WorkflowEditResponse>;
 }
 
 let service: ICopilotWorkflowEditorService | undefined;
